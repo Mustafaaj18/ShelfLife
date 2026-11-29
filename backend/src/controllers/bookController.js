@@ -3,6 +3,9 @@ import { safeError } from "../utils/errors.js";
 
 const create = async (req, res) => {
   try {
+    const isbn = typeof req.body.isbn === "string" ? req.body.isbn.trim() : "";
+    if (isbn && (await Book.findOne({ isbn })))
+      return res.status(409).json({ error: "A book with this ISBN already exists" });
     const book = await new Book(req.body).save();
     return res.status(200).json(book);
   } catch (err) {
@@ -36,6 +39,9 @@ const read = (req, res) => {
 
 const update = async (req, res) => {
   try {
+    const isbn = typeof req.body.isbn === "string" ? req.body.isbn.trim() : "";
+    if (isbn && (await Book.findOne({ isbn, _id: { $ne: req.book._id } })))
+      return res.status(409).json({ error: "A book with this ISBN already exists" });
     const book = Object.assign(req.book, req.body);
     book.updated = Date.now();
     await book.save();
