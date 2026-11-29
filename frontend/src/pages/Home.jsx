@@ -28,6 +28,9 @@ function Home() {
               Shelf Life is a simple place to organize a library collection,
               find books, and keep track of borrowing activity.
             </p>
+            <p className="intro">
+            Discover new books and manage your borrowing all in one place.
+            </p>
             <a className="primary-button" href="#features">Explore Shelf Life <span>→</span></a>
             <p className="status-note"><span className="status-dot"></span> Student project · Library Management System</p>
           </div>
